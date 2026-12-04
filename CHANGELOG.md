@@ -1,5 +1,15 @@
 # TypeScript Control Plane SDK Changelog
 
+## [1.6.0] - 2026-12-03
+
+### What's New
+- Data retention policy management through the new `retentionPolicies` namespace. `getOrg()`, `replaceOrg()`, and `deleteOrg()` take `org_id`. `getWorkspace()`, `replaceWorkspace()`, and `deleteWorkspace()` take `workspace_id`. `getProject()`, `replaceProject()`, and `deleteProject()` take `project_id`.
+- A replace sets two windows, `max_age_days` and `experiment_max_age_days`. Each one is a number of days from 1 to 3650, or `null` to keep that data indefinitely. `max_age_days` applies to sessions that belong to no experiment run and counts from the start of the session. `experiment_max_age_days` applies to experiment runs and counts from the creation of the run. Each session or run expires as a whole, with all of its events.
+- Expired data is deleted by the retention expiry job on the data plane that hosts it, where that job is enabled. Deleted data cannot be recovered. If you shorten a window, data older than the new window expires.
+- The get and replace methods return `policy` and `effective_policy`. `policy` is the policy set explicitly on that scope, or `null` if none is set. `effective_policy` is the policy that applies to the scope.
+- Each method needs the matching `retention_policy` permission (`get`, `put`, or `delete`) on the scope in the URL, such as `project.retention_policy.put`.
+- New exported request and response types for each method, such as `GetOrgRetentionPolicyRequest`/`GetOrgRetentionPolicyResponse`, `ReplaceWorkspaceRetentionPolicyRequest`/`ReplaceWorkspaceRetentionPolicyResponse`, and `DeleteProjectRetentionPolicyRequest`/`DeleteProjectRetentionPolicyResponse`.
+
 ## [1.5.1] - 2026-11-25
 
 ### Compatibility & Deprecations

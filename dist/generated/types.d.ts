@@ -1,4 +1,133 @@
 export interface paths {
+    '/v1/orgs/{org_id}/retention_policy': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get an org retention policy
+         * @description Requires org.retention_policy.get at the scope in the URL.
+         *     The key must cover that scope. Scope headers do not select the target.
+         *     Returns the explicit policy, if present, and the effective policy with its source scope.
+         *     The nearest current policy supplies both windows. Fields are not merged across scopes.
+         *     When no scope in the lineage has a current policy, effective_policy is null and data is
+         *     retained indefinitely.
+         */
+        get: operations['getOrgRetentionPolicy'];
+        /**
+         * Replace an org retention policy
+         * @description Requires org.retention_policy.put at the scope in the URL.
+         *     The key must cover that scope. Scope headers do not select the target.
+         *     Replaces both windows. Both fields are required. Null retains data indefinitely.
+         *     A shorter window makes older data expire. Runs of the retention expiry job delete it, and a
+         *     large amount of expired data can take more than one run. Deleted data cannot be recovered.
+         *     An explicit policy overrides inherited windows, including when both values are null.
+         *     Creates a new policy version and preserves the previous version for audit.
+         */
+        put: operations['replaceOrgRetentionPolicy'];
+        post?: never;
+        /**
+         * Delete an org retention policy
+         * @description Requires org.retention_policy.delete at the scope in the URL.
+         *     The key must cover that scope. Scope headers do not select the target.
+         *     Retires this scope's current override and returns the inherited effective policy.
+         *     Preserves prior policy values and records the retiring actor, time, and cleared reason.
+         *     Repeated deletion is safe when no override exists.
+         */
+        delete: operations['deleteOrgRetentionPolicy'];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/workspaces/{workspace_id}/retention_policy': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a workspace retention policy
+         * @description Requires workspace.retention_policy.get at the scope in the URL.
+         *     The key must cover that scope. Scope headers do not select the target.
+         *     Returns the explicit policy, if present, and the effective policy with its source scope.
+         *     The nearest current policy supplies both windows. Fields are not merged across scopes.
+         *     When no scope in the lineage has a current policy, effective_policy is null and data is
+         *     retained indefinitely.
+         */
+        get: operations['getWorkspaceRetentionPolicy'];
+        /**
+         * Replace a workspace retention policy
+         * @description Requires workspace.retention_policy.put at the scope in the URL.
+         *     The key must cover that scope. Scope headers do not select the target.
+         *     Replaces both windows. Both fields are required. Null retains data indefinitely.
+         *     A shorter window makes older data expire. Runs of the retention expiry job delete it, and a
+         *     large amount of expired data can take more than one run. Deleted data cannot be recovered.
+         *     An explicit policy overrides inherited windows, including when both values are null.
+         *     Creates a new policy version and preserves the previous version for audit.
+         */
+        put: operations['replaceWorkspaceRetentionPolicy'];
+        post?: never;
+        /**
+         * Delete a workspace retention policy
+         * @description Requires workspace.retention_policy.delete at the scope in the URL.
+         *     The key must cover that scope. Scope headers do not select the target.
+         *     Retires this scope's current override and returns the inherited effective policy.
+         *     Preserves prior policy values and records the retiring actor, time, and cleared reason.
+         *     Repeated deletion is safe when no override exists.
+         */
+        delete: operations['deleteWorkspaceRetentionPolicy'];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/v1/projects/{project_id}/retention_policy': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a project retention policy
+         * @description Requires project.retention_policy.get at the scope in the URL.
+         *     The key must cover that scope. Scope headers do not select the target.
+         *     Returns the explicit policy, if present, and the effective policy with its source scope.
+         *     The nearest current policy supplies both windows. Fields are not merged across scopes.
+         *     When no scope in the lineage has a current policy, effective_policy is null and data is
+         *     retained indefinitely.
+         */
+        get: operations['getProjectRetentionPolicy'];
+        /**
+         * Replace a project retention policy
+         * @description Requires project.retention_policy.put at the scope in the URL.
+         *     The key must cover that scope. Scope headers do not select the target.
+         *     Replaces both windows. Both fields are required. Null retains data indefinitely.
+         *     A shorter window makes older data expire. Runs of the retention expiry job delete it, and a
+         *     large amount of expired data can take more than one run. Deleted data cannot be recovered.
+         *     An explicit policy overrides inherited windows, including when both values are null.
+         *     Creates a new policy version and preserves the previous version for audit.
+         */
+        put: operations['replaceProjectRetentionPolicy'];
+        post?: never;
+        /**
+         * Delete a project retention policy
+         * @description Requires project.retention_policy.delete at the scope in the URL.
+         *     The key must cover that scope. Scope headers do not select the target.
+         *     Retires this scope's current override and returns the inherited effective policy.
+         *     Preserves prior policy values and records the retiring actor, time, and cleared reason.
+         *     Repeated deletion is safe when no override exists.
+         */
+        delete: operations['deleteProjectRetentionPolicy'];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/v1/projects/{project_id}/alerts': {
         parameters: {
             query?: never;
@@ -1148,6 +1277,17 @@ export interface components {
             success: boolean;
             data: components['schemas']['ManifestItem'];
         };
+        PutRetentionPolicyRequest: {
+            /** @description Days to keep a session that belongs to no experiment run, counted from the start of the session. A session expires as a whole, with all of its events, also while it still receives events. A session of an experiment run whose record was deleted, and a session that has no session event, are kept whatever this value is. From 1 to 3650. null keeps these sessions indefinitely. */
+            max_age_days: number | null;
+            /** @description Days to keep an experiment run, counted from the creation of the run. A run expires as a whole, with its sessions and their events. From 1 to 3650. null keeps experiment runs indefinitely. */
+            experiment_max_age_days: number | null;
+        };
+        GetRetentionPolicyResponse: {
+            /** @enum {boolean} */
+            success: true;
+            data: components['schemas']['GetRetentionPolicyResponseData'];
+        };
         /** @description Request body for replacing an organization's templates manifest */
         PutOrgTemplatesManifestRequest: {
             /** @description The templates manifest, as YAML. It must parse and pass templates manifest validation for an organization. */
@@ -1418,6 +1558,32 @@ export interface components {
             critical: components['schemas']['PostAlertRequestNotificationDetailsCritical'];
             resolved: components['schemas']['PostAlertRequestNotificationDetailsResolved'];
         };
+        GetRetentionPolicyResponseData: {
+            policy: {
+                /** @enum {string} */
+                scope_type: 'org' | 'workspace' | 'project';
+                scope_id: string;
+                /** @description Days to keep a session that belongs to no experiment run, counted from the start of the session. A session expires as a whole, with all of its events, also while it still receives events. A session of an experiment run whose record was deleted, and a session that has no session event, are kept whatever this value is. null keeps these sessions indefinitely. */
+                max_age_days: number | null;
+                /** @description Days to keep an experiment run, counted from the creation of the run. A run expires as a whole, with its sessions and their events. null keeps experiment runs indefinitely. */
+                experiment_max_age_days: number | null;
+                created_by_actor_type: string;
+                created_by_actor_id: string;
+                /** Format: date-time */
+                created_at: string;
+                /** Format: date-time */
+                effective_from: string;
+            } | null;
+            effective_policy: {
+                /** @enum {string} */
+                scope_type: 'org' | 'workspace' | 'project';
+                scope_id: string;
+                /** @description Days to keep a session that belongs to no experiment run, counted from the start of the session. A session expires as a whole, with all of its events, also while it still receives events. A session of an experiment run whose record was deleted, and a session that has no session event, are kept whatever this value is. null keeps these sessions indefinitely. */
+                max_age_days: number | null;
+                /** @description Days to keep an experiment run, counted from the creation of the run. A run expires as a whole, with its sessions and their events. null keeps experiment runs indefinitely. */
+                experiment_max_age_days: number | null;
+            } | null;
+        };
     };
     responses: never;
     parameters: never;
@@ -1427,6 +1593,351 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    getOrgRetentionPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The org whose retention policy is requested. */
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The scope's explicit and effective retention policies. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetRetentionPolicyResponse'];
+                };
+            };
+            /** @description An ancestor scope is archived. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The scope is missing, archived, or inaccessible to this caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    replaceOrgRetentionPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The org whose retention policy is requested. */
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['PutRetentionPolicyRequest'];
+            };
+        };
+        responses: {
+            /** @description The scope's explicit and effective retention policies. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetRetentionPolicyResponse'];
+                };
+            };
+            /** @description Invalid retention windows or an archived ancestor. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The scope is missing, archived, or inaccessible to this caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deleteOrgRetentionPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The org whose retention policy is requested. */
+                org_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The scope's explicit and effective retention policies. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetRetentionPolicyResponse'];
+                };
+            };
+            /** @description An ancestor scope is archived. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The scope is missing, archived, or inaccessible to this caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getWorkspaceRetentionPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The workspace whose retention policy is requested. */
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The scope's explicit and effective retention policies. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetRetentionPolicyResponse'];
+                };
+            };
+            /** @description An ancestor scope is archived. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The scope is missing, archived, or inaccessible to this caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    replaceWorkspaceRetentionPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The workspace whose retention policy is requested. */
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['PutRetentionPolicyRequest'];
+            };
+        };
+        responses: {
+            /** @description The scope's explicit and effective retention policies. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetRetentionPolicyResponse'];
+                };
+            };
+            /** @description Invalid retention windows or an archived ancestor. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The scope is missing, archived, or inaccessible to this caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deleteWorkspaceRetentionPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The workspace whose retention policy is requested. */
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The scope's explicit and effective retention policies. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetRetentionPolicyResponse'];
+                };
+            };
+            /** @description An ancestor scope is archived. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The scope is missing, archived, or inaccessible to this caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getProjectRetentionPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The project whose retention policy is requested. */
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The scope's explicit and effective retention policies. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetRetentionPolicyResponse'];
+                };
+            };
+            /** @description An ancestor scope is archived. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The scope is missing, archived, or inaccessible to this caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    replaceProjectRetentionPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The project whose retention policy is requested. */
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['PutRetentionPolicyRequest'];
+            };
+        };
+        responses: {
+            /** @description The scope's explicit and effective retention policies. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetRetentionPolicyResponse'];
+                };
+            };
+            /** @description Invalid retention windows or an archived ancestor. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The scope is missing, archived, or inaccessible to this caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deleteProjectRetentionPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The project whose retention policy is requested. */
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The scope's explicit and effective retention policies. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['GetRetentionPolicyResponse'];
+                };
+            };
+            /** @description An ancestor scope is archived. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The scope is missing, archived, or inaccessible to this caller. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     listAlerts: {
         parameters: {
             query?: {

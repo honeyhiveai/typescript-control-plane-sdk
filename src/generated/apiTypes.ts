@@ -2,6 +2,63 @@
 
 // ---- Request types ----
 
+export interface GetOrgRetentionPolicyRequest {
+  /** @description The org whose retention policy is requested. */
+  org_id: string;
+}
+
+export interface ReplaceOrgRetentionPolicyRequest {
+  /** @description The org whose retention policy is requested. */
+  org_id: string;
+  /** @description Days to keep a session that belongs to no experiment run, counted from the start of the session. A session expires as a whole, with all of its events, also while it still receives events. A session of an experiment run whose record was deleted, and a session that has no session event, are kept whatever this value is. From 1 to 3650. null keeps these sessions indefinitely. */
+  max_age_days: number | null;
+  /** @description Days to keep an experiment run, counted from the creation of the run. A run expires as a whole, with its sessions and their events. From 1 to 3650. null keeps experiment runs indefinitely. */
+  experiment_max_age_days: number | null;
+}
+
+export interface DeleteOrgRetentionPolicyRequest {
+  /** @description The org whose retention policy is requested. */
+  org_id: string;
+}
+
+export interface GetWorkspaceRetentionPolicyRequest {
+  /** @description The workspace whose retention policy is requested. */
+  workspace_id: string;
+}
+
+export interface ReplaceWorkspaceRetentionPolicyRequest {
+  /** @description The workspace whose retention policy is requested. */
+  workspace_id: string;
+  /** @description Days to keep a session that belongs to no experiment run, counted from the start of the session. A session expires as a whole, with all of its events, also while it still receives events. A session of an experiment run whose record was deleted, and a session that has no session event, are kept whatever this value is. From 1 to 3650. null keeps these sessions indefinitely. */
+  max_age_days: number | null;
+  /** @description Days to keep an experiment run, counted from the creation of the run. A run expires as a whole, with its sessions and their events. From 1 to 3650. null keeps experiment runs indefinitely. */
+  experiment_max_age_days: number | null;
+}
+
+export interface DeleteWorkspaceRetentionPolicyRequest {
+  /** @description The workspace whose retention policy is requested. */
+  workspace_id: string;
+}
+
+export interface GetProjectRetentionPolicyRequest {
+  /** @description The project whose retention policy is requested. */
+  project_id: string;
+}
+
+export interface ReplaceProjectRetentionPolicyRequest {
+  /** @description The project whose retention policy is requested. */
+  project_id: string;
+  /** @description Days to keep a session that belongs to no experiment run, counted from the start of the session. A session expires as a whole, with all of its events, also while it still receives events. A session of an experiment run whose record was deleted, and a session that has no session event, are kept whatever this value is. From 1 to 3650. null keeps these sessions indefinitely. */
+  max_age_days: number | null;
+  /** @description Days to keep an experiment run, counted from the creation of the run. A run expires as a whole, with its sessions and their events. From 1 to 3650. null keeps experiment runs indefinitely. */
+  experiment_max_age_days: number | null;
+}
+
+export interface DeleteProjectRetentionPolicyRequest {
+  /** @description The project whose retention policy is requested. */
+  project_id: string;
+}
+
 export interface ListAlertsRequest {
   /** @description The unique identifier of the project whose alerts are listed */
   project_id: string;
@@ -333,6 +390,60 @@ export interface GetUsageCurrentRequest {
 }
 
 // ---- Response types ----
+
+export type GetOrgRetentionPolicyResponse = {
+  /** @enum {boolean} */
+  success: true;
+  data: GetRetentionPolicyResponseData;
+};
+
+export type ReplaceOrgRetentionPolicyResponse = {
+  /** @enum {boolean} */
+  success: true;
+  data: GetRetentionPolicyResponseData;
+};
+
+export type DeleteOrgRetentionPolicyResponse = {
+  /** @enum {boolean} */
+  success: true;
+  data: GetRetentionPolicyResponseData;
+};
+
+export type GetWorkspaceRetentionPolicyResponse = {
+  /** @enum {boolean} */
+  success: true;
+  data: GetRetentionPolicyResponseData;
+};
+
+export type ReplaceWorkspaceRetentionPolicyResponse = {
+  /** @enum {boolean} */
+  success: true;
+  data: GetRetentionPolicyResponseData;
+};
+
+export type DeleteWorkspaceRetentionPolicyResponse = {
+  /** @enum {boolean} */
+  success: true;
+  data: GetRetentionPolicyResponseData;
+};
+
+export type GetProjectRetentionPolicyResponse = {
+  /** @enum {boolean} */
+  success: true;
+  data: GetRetentionPolicyResponseData;
+};
+
+export type ReplaceProjectRetentionPolicyResponse = {
+  /** @enum {boolean} */
+  success: true;
+  data: GetRetentionPolicyResponseData;
+};
+
+export type DeleteProjectRetentionPolicyResponse = {
+  /** @enum {boolean} */
+  success: true;
+  data: GetRetentionPolicyResponseData;
+};
 
 /**
  * @description A paginated list of alerts
@@ -1070,4 +1181,34 @@ export type PostAlertRequestNotificationDetailsResolved = {
 export type PostAlertRequestNotificationDetails = {
   critical: PostAlertRequestNotificationDetailsCritical;
   resolved: PostAlertRequestNotificationDetailsResolved;
+};
+
+/**
+ * @inline
+ */
+export type GetRetentionPolicyResponseData = {
+  policy: {
+    /** @enum {string} */
+    scope_type: 'org' | 'workspace' | 'project';
+    scope_id: string;
+    /** @description Days to keep a session that belongs to no experiment run, counted from the start of the session. A session expires as a whole, with all of its events, also while it still receives events. A session of an experiment run whose record was deleted, and a session that has no session event, are kept whatever this value is. null keeps these sessions indefinitely. */
+    max_age_days: number | null;
+    /** @description Days to keep an experiment run, counted from the creation of the run. A run expires as a whole, with its sessions and their events. null keeps experiment runs indefinitely. */
+    experiment_max_age_days: number | null;
+    created_by_actor_type: string;
+    created_by_actor_id: string;
+    /** Format: date-time */
+    created_at: string;
+    /** Format: date-time */
+    effective_from: string;
+  } | null;
+  effective_policy: {
+    /** @enum {string} */
+    scope_type: 'org' | 'workspace' | 'project';
+    scope_id: string;
+    /** @description Days to keep a session that belongs to no experiment run, counted from the start of the session. A session expires as a whole, with all of its events, also while it still receives events. A session of an experiment run whose record was deleted, and a session that has no session event, are kept whatever this value is. null keeps these sessions indefinitely. */
+    max_age_days: number | null;
+    /** @description Days to keep an experiment run, counted from the creation of the run. A run expires as a whole, with its sessions and their events. null keeps experiment runs indefinitely. */
+    experiment_max_age_days: number | null;
+  } | null;
 };

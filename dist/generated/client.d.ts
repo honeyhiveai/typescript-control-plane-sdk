@@ -1,6 +1,6 @@
 import { type Client as OpenapiFetchClient } from 'openapi-fetch';
 import { type paths } from './types.js';
-import { type ListAlertsRequest, type CreateAlertRequest, type GetAlertRequest, type CreateWorkspaceRequest, type GetWorkspaceRequest, type UpdateWorkspaceRequest, type DeleteWorkspaceRequest, type CreateProjectRequest, type GetProjectRequest, type UpdateProjectRequest, type DeleteProjectRequest, type ListProjectMembersRequest, type CreateProjectMemberRequest, type UpdateProjectMemberRequest, type DeleteProjectMemberRequest, type GetWorkspaceTemplatesManifestRequest, type UpdateWorkspaceTemplatesManifestRequest, type ListWorkspaceMembersRequest, type CreateWorkspaceMemberRequest, type UpdateWorkspaceMemberRequest, type DeleteWorkspaceMemberRequest, type GetOrgRequest, type UpdateOrgRequest, type GetRolesManifestRequest, type UpdateRolesManifestRequest, type GetOrgTemplatesManifestRequest, type UpdateOrgTemplatesManifestRequest, type ListOrgMembersRequest, type CreateOrgMemberRequest, type UpdateOrgMemberRequest, type DeleteOrgMemberRequest, type CreateVirtualDataplaneRequest, type GetVirtualDataplaneRequest, type UpdateVirtualDataplaneRequest, type DeleteVirtualDataplaneRequest, type GetUsageRequest, type GetUsageCurrentRequest, type ListAlertsResponse, type CreateAlertResponse, type GetAlertResponse, type CreateWorkspaceResponse, type GetWorkspaceResponse, type UpdateWorkspaceResponse, type DeleteWorkspaceResponse, type CreateProjectResponse, type GetProjectResponse, type UpdateProjectResponse, type DeleteProjectResponse, type ListProjectMembersResponse, type CreateProjectMemberResponse, type UpdateProjectMemberResponse, type DeleteProjectMemberResponse, type GetWorkspaceTemplatesManifestResponse, type UpdateWorkspaceTemplatesManifestResponse, type ListWorkspaceMembersResponse, type CreateWorkspaceMemberResponse, type UpdateWorkspaceMemberResponse, type DeleteWorkspaceMemberResponse, type GetOrgResponse, type UpdateOrgResponse, type GetRolesManifestResponse, type UpdateRolesManifestResponse, type GetOrgTemplatesManifestResponse, type UpdateOrgTemplatesManifestResponse, type ListOrgMembersResponse, type CreateOrgMemberResponse, type UpdateOrgMemberResponse, type DeleteOrgMemberResponse, type CreateVirtualDataplaneResponse, type GetVirtualDataplaneResponse, type UpdateVirtualDataplaneResponse, type DeleteVirtualDataplaneResponse, type GetUsageResponse, type GetUsageCurrentResponse } from './apiTypes.js';
+import { type GetOrgRetentionPolicyRequest, type ReplaceOrgRetentionPolicyRequest, type DeleteOrgRetentionPolicyRequest, type GetWorkspaceRetentionPolicyRequest, type ReplaceWorkspaceRetentionPolicyRequest, type DeleteWorkspaceRetentionPolicyRequest, type GetProjectRetentionPolicyRequest, type ReplaceProjectRetentionPolicyRequest, type DeleteProjectRetentionPolicyRequest, type ListAlertsRequest, type CreateAlertRequest, type GetAlertRequest, type CreateWorkspaceRequest, type GetWorkspaceRequest, type UpdateWorkspaceRequest, type DeleteWorkspaceRequest, type CreateProjectRequest, type GetProjectRequest, type UpdateProjectRequest, type DeleteProjectRequest, type ListProjectMembersRequest, type CreateProjectMemberRequest, type UpdateProjectMemberRequest, type DeleteProjectMemberRequest, type GetWorkspaceTemplatesManifestRequest, type UpdateWorkspaceTemplatesManifestRequest, type ListWorkspaceMembersRequest, type CreateWorkspaceMemberRequest, type UpdateWorkspaceMemberRequest, type DeleteWorkspaceMemberRequest, type GetOrgRequest, type UpdateOrgRequest, type GetRolesManifestRequest, type UpdateRolesManifestRequest, type GetOrgTemplatesManifestRequest, type UpdateOrgTemplatesManifestRequest, type ListOrgMembersRequest, type CreateOrgMemberRequest, type UpdateOrgMemberRequest, type DeleteOrgMemberRequest, type CreateVirtualDataplaneRequest, type GetVirtualDataplaneRequest, type UpdateVirtualDataplaneRequest, type DeleteVirtualDataplaneRequest, type GetUsageRequest, type GetUsageCurrentRequest, type GetOrgRetentionPolicyResponse, type ReplaceOrgRetentionPolicyResponse, type DeleteOrgRetentionPolicyResponse, type GetWorkspaceRetentionPolicyResponse, type ReplaceWorkspaceRetentionPolicyResponse, type DeleteWorkspaceRetentionPolicyResponse, type GetProjectRetentionPolicyResponse, type ReplaceProjectRetentionPolicyResponse, type DeleteProjectRetentionPolicyResponse, type ListAlertsResponse, type CreateAlertResponse, type GetAlertResponse, type CreateWorkspaceResponse, type GetWorkspaceResponse, type UpdateWorkspaceResponse, type DeleteWorkspaceResponse, type CreateProjectResponse, type GetProjectResponse, type UpdateProjectResponse, type DeleteProjectResponse, type ListProjectMembersResponse, type CreateProjectMemberResponse, type UpdateProjectMemberResponse, type DeleteProjectMemberResponse, type GetWorkspaceTemplatesManifestResponse, type UpdateWorkspaceTemplatesManifestResponse, type ListWorkspaceMembersResponse, type CreateWorkspaceMemberResponse, type UpdateWorkspaceMemberResponse, type DeleteWorkspaceMemberResponse, type GetOrgResponse, type UpdateOrgResponse, type GetRolesManifestResponse, type UpdateRolesManifestResponse, type GetOrgTemplatesManifestResponse, type UpdateOrgTemplatesManifestResponse, type ListOrgMembersResponse, type CreateOrgMemberResponse, type UpdateOrgMemberResponse, type DeleteOrgMemberResponse, type CreateVirtualDataplaneResponse, type GetVirtualDataplaneResponse, type UpdateVirtualDataplaneResponse, type DeleteVirtualDataplaneResponse, type GetUsageResponse, type GetUsageCurrentResponse } from './apiTypes.js';
 import { type ClientConfig, type FetchOptions } from '../util.js';
 /** Every security scheme the API's OpenAPI spec defines. */
 export type SecurityScheme = 'ControlPlaneApiKey';
@@ -11,6 +11,110 @@ export type SecurityScheme = 'ControlPlaneApiKey';
  * fails to compile there until the table says which client serves it.
  */
 export type ApiClients = Record<SecurityScheme, OpenapiFetchClient<paths>>;
+/** @inline */
+declare class RetentionPoliciesNamespace {
+    #private;
+    constructor(clients: ApiClients);
+    /**
+     * Get an org retention policy
+     *
+     * Requires org.retention_policy.get at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Returns the explicit policy, if present, and the effective policy with its source scope.
+     * The nearest current policy supplies both windows. Fields are not merged across scopes.
+     * When no scope in the lineage has a current policy, effective_policy is null and data is
+     * retained indefinitely.
+     */
+    getOrg(request: GetOrgRetentionPolicyRequest, options?: FetchOptions): Promise<GetOrgRetentionPolicyResponse>;
+    /**
+     * Replace an org retention policy
+     *
+     * Requires org.retention_policy.put at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Replaces both windows. Both fields are required. Null retains data indefinitely.
+     * A shorter window makes older data expire. Runs of the retention expiry job delete it, and a
+     * large amount of expired data can take more than one run. Deleted data cannot be recovered.
+     * An explicit policy overrides inherited windows, including when both values are null.
+     * Creates a new policy version and preserves the previous version for audit.
+     */
+    replaceOrg(request: ReplaceOrgRetentionPolicyRequest, options?: FetchOptions): Promise<ReplaceOrgRetentionPolicyResponse>;
+    /**
+     * Delete an org retention policy
+     *
+     * Requires org.retention_policy.delete at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Retires this scope's current override and returns the inherited effective policy.
+     * Preserves prior policy values and records the retiring actor, time, and cleared reason.
+     * Repeated deletion is safe when no override exists.
+     */
+    deleteOrg(request: DeleteOrgRetentionPolicyRequest, options?: FetchOptions): Promise<DeleteOrgRetentionPolicyResponse>;
+    /**
+     * Get a workspace retention policy
+     *
+     * Requires workspace.retention_policy.get at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Returns the explicit policy, if present, and the effective policy with its source scope.
+     * The nearest current policy supplies both windows. Fields are not merged across scopes.
+     * When no scope in the lineage has a current policy, effective_policy is null and data is
+     * retained indefinitely.
+     */
+    getWorkspace(request: GetWorkspaceRetentionPolicyRequest, options?: FetchOptions): Promise<GetWorkspaceRetentionPolicyResponse>;
+    /**
+     * Replace a workspace retention policy
+     *
+     * Requires workspace.retention_policy.put at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Replaces both windows. Both fields are required. Null retains data indefinitely.
+     * A shorter window makes older data expire. Runs of the retention expiry job delete it, and a
+     * large amount of expired data can take more than one run. Deleted data cannot be recovered.
+     * An explicit policy overrides inherited windows, including when both values are null.
+     * Creates a new policy version and preserves the previous version for audit.
+     */
+    replaceWorkspace(request: ReplaceWorkspaceRetentionPolicyRequest, options?: FetchOptions): Promise<ReplaceWorkspaceRetentionPolicyResponse>;
+    /**
+     * Delete a workspace retention policy
+     *
+     * Requires workspace.retention_policy.delete at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Retires this scope's current override and returns the inherited effective policy.
+     * Preserves prior policy values and records the retiring actor, time, and cleared reason.
+     * Repeated deletion is safe when no override exists.
+     */
+    deleteWorkspace(request: DeleteWorkspaceRetentionPolicyRequest, options?: FetchOptions): Promise<DeleteWorkspaceRetentionPolicyResponse>;
+    /**
+     * Get a project retention policy
+     *
+     * Requires project.retention_policy.get at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Returns the explicit policy, if present, and the effective policy with its source scope.
+     * The nearest current policy supplies both windows. Fields are not merged across scopes.
+     * When no scope in the lineage has a current policy, effective_policy is null and data is
+     * retained indefinitely.
+     */
+    getProject(request: GetProjectRetentionPolicyRequest, options?: FetchOptions): Promise<GetProjectRetentionPolicyResponse>;
+    /**
+     * Replace a project retention policy
+     *
+     * Requires project.retention_policy.put at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Replaces both windows. Both fields are required. Null retains data indefinitely.
+     * A shorter window makes older data expire. Runs of the retention expiry job delete it, and a
+     * large amount of expired data can take more than one run. Deleted data cannot be recovered.
+     * An explicit policy overrides inherited windows, including when both values are null.
+     * Creates a new policy version and preserves the previous version for audit.
+     */
+    replaceProject(request: ReplaceProjectRetentionPolicyRequest, options?: FetchOptions): Promise<ReplaceProjectRetentionPolicyResponse>;
+    /**
+     * Delete a project retention policy
+     *
+     * Requires project.retention_policy.delete at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Retires this scope's current override and returns the inherited effective policy.
+     * Preserves prior policy values and records the retiring actor, time, and cleared reason.
+     * Repeated deletion is safe when no override exists.
+     */
+    deleteProject(request: DeleteProjectRetentionPolicyRequest, options?: FetchOptions): Promise<DeleteProjectRetentionPolicyResponse>;
+}
 /** @inline */
 declare class AlertsNamespace {
     #private;
@@ -681,6 +785,7 @@ declare class UsageNamespace {
 }
 export declare class Client {
     #private;
+    readonly retentionPolicies: RetentionPoliciesNamespace;
     readonly alerts: AlertsNamespace;
     readonly workspaces: WorkspacesNamespace;
     readonly projects: ProjectsNamespace;

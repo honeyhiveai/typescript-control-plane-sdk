@@ -1,6 +1,178 @@
 // AUTO-GENERATED — do not edit manually. Run `pnpm turbo run generate` to regenerate.
 import { createApiClient, unwrap } from '../util.js';
 /** @inline */
+class RetentionPoliciesNamespace {
+    #clients;
+    constructor(clients) {
+        this.#clients = clients;
+    }
+    /**
+     * Get an org retention policy
+     *
+     * Requires org.retention_policy.get at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Returns the explicit policy, if present, and the effective policy with its source scope.
+     * The nearest current policy supplies both windows. Fields are not merged across scopes.
+     * When no scope in the lineage has a current policy, effective_policy is null and data is
+     * retained indefinitely.
+     */
+    getOrg(request, options) {
+        const { org_id } = request;
+        const httpClient = this.#clients.ControlPlaneApiKey;
+        return unwrap(httpClient.GET('/v1/orgs/{org_id}/retention_policy', {
+            params: { path: { org_id } },
+            ...options,
+        }));
+    }
+    /**
+     * Replace an org retention policy
+     *
+     * Requires org.retention_policy.put at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Replaces both windows. Both fields are required. Null retains data indefinitely.
+     * A shorter window makes older data expire. Runs of the retention expiry job delete it, and a
+     * large amount of expired data can take more than one run. Deleted data cannot be recovered.
+     * An explicit policy overrides inherited windows, including when both values are null.
+     * Creates a new policy version and preserves the previous version for audit.
+     */
+    replaceOrg(request, options) {
+        const { org_id, ...body } = request;
+        const httpClient = this.#clients.ControlPlaneApiKey;
+        return unwrap(httpClient.PUT('/v1/orgs/{org_id}/retention_policy', {
+            params: { path: { org_id } },
+            body,
+            ...options,
+        }));
+    }
+    /**
+     * Delete an org retention policy
+     *
+     * Requires org.retention_policy.delete at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Retires this scope's current override and returns the inherited effective policy.
+     * Preserves prior policy values and records the retiring actor, time, and cleared reason.
+     * Repeated deletion is safe when no override exists.
+     */
+    deleteOrg(request, options) {
+        const { org_id } = request;
+        const httpClient = this.#clients.ControlPlaneApiKey;
+        return unwrap(httpClient.DELETE('/v1/orgs/{org_id}/retention_policy', {
+            params: { path: { org_id } },
+            ...options,
+        }));
+    }
+    /**
+     * Get a workspace retention policy
+     *
+     * Requires workspace.retention_policy.get at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Returns the explicit policy, if present, and the effective policy with its source scope.
+     * The nearest current policy supplies both windows. Fields are not merged across scopes.
+     * When no scope in the lineage has a current policy, effective_policy is null and data is
+     * retained indefinitely.
+     */
+    getWorkspace(request, options) {
+        const { workspace_id } = request;
+        const httpClient = this.#clients.ControlPlaneApiKey;
+        return unwrap(httpClient.GET('/v1/workspaces/{workspace_id}/retention_policy', {
+            params: { path: { workspace_id } },
+            ...options,
+        }));
+    }
+    /**
+     * Replace a workspace retention policy
+     *
+     * Requires workspace.retention_policy.put at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Replaces both windows. Both fields are required. Null retains data indefinitely.
+     * A shorter window makes older data expire. Runs of the retention expiry job delete it, and a
+     * large amount of expired data can take more than one run. Deleted data cannot be recovered.
+     * An explicit policy overrides inherited windows, including when both values are null.
+     * Creates a new policy version and preserves the previous version for audit.
+     */
+    replaceWorkspace(request, options) {
+        const { workspace_id, ...body } = request;
+        const httpClient = this.#clients.ControlPlaneApiKey;
+        return unwrap(httpClient.PUT('/v1/workspaces/{workspace_id}/retention_policy', {
+            params: { path: { workspace_id } },
+            body,
+            ...options,
+        }));
+    }
+    /**
+     * Delete a workspace retention policy
+     *
+     * Requires workspace.retention_policy.delete at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Retires this scope's current override and returns the inherited effective policy.
+     * Preserves prior policy values and records the retiring actor, time, and cleared reason.
+     * Repeated deletion is safe when no override exists.
+     */
+    deleteWorkspace(request, options) {
+        const { workspace_id } = request;
+        const httpClient = this.#clients.ControlPlaneApiKey;
+        return unwrap(httpClient.DELETE('/v1/workspaces/{workspace_id}/retention_policy', {
+            params: { path: { workspace_id } },
+            ...options,
+        }));
+    }
+    /**
+     * Get a project retention policy
+     *
+     * Requires project.retention_policy.get at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Returns the explicit policy, if present, and the effective policy with its source scope.
+     * The nearest current policy supplies both windows. Fields are not merged across scopes.
+     * When no scope in the lineage has a current policy, effective_policy is null and data is
+     * retained indefinitely.
+     */
+    getProject(request, options) {
+        const { project_id } = request;
+        const httpClient = this.#clients.ControlPlaneApiKey;
+        return unwrap(httpClient.GET('/v1/projects/{project_id}/retention_policy', {
+            params: { path: { project_id } },
+            ...options,
+        }));
+    }
+    /**
+     * Replace a project retention policy
+     *
+     * Requires project.retention_policy.put at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Replaces both windows. Both fields are required. Null retains data indefinitely.
+     * A shorter window makes older data expire. Runs of the retention expiry job delete it, and a
+     * large amount of expired data can take more than one run. Deleted data cannot be recovered.
+     * An explicit policy overrides inherited windows, including when both values are null.
+     * Creates a new policy version and preserves the previous version for audit.
+     */
+    replaceProject(request, options) {
+        const { project_id, ...body } = request;
+        const httpClient = this.#clients.ControlPlaneApiKey;
+        return unwrap(httpClient.PUT('/v1/projects/{project_id}/retention_policy', {
+            params: { path: { project_id } },
+            body,
+            ...options,
+        }));
+    }
+    /**
+     * Delete a project retention policy
+     *
+     * Requires project.retention_policy.delete at the scope in the URL.
+     * The key must cover that scope. Scope headers do not select the target.
+     * Retires this scope's current override and returns the inherited effective policy.
+     * Preserves prior policy values and records the retiring actor, time, and cleared reason.
+     * Repeated deletion is safe when no override exists.
+     */
+    deleteProject(request, options) {
+        const { project_id } = request;
+        const httpClient = this.#clients.ControlPlaneApiKey;
+        return unwrap(httpClient.DELETE('/v1/projects/{project_id}/retention_policy', {
+            params: { path: { project_id } },
+            ...options,
+        }));
+    }
+}
+/** @inline */
 class AlertsNamespace {
     #clients;
     constructor(clients) {
@@ -960,6 +1132,7 @@ class UsageNamespace {
 }
 export class Client {
     #clients;
+    retentionPolicies;
     alerts;
     workspaces;
     projects;
@@ -974,6 +1147,7 @@ export class Client {
     usage;
     constructor(options = {}) {
         this.#clients = createApiClient(options);
+        this.retentionPolicies = new RetentionPoliciesNamespace(this.#clients);
         this.alerts = new AlertsNamespace(this.#clients);
         this.workspaces = new WorkspacesNamespace(this.#clients);
         this.projects = new ProjectsNamespace(this.#clients);
