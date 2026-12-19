@@ -1,5 +1,10 @@
 # TypeScript Control Plane SDK Changelog
 
+## [1.6.1] - 2026-12-19
+
+### Compatibility & Deprecations
+- The `axios` runtime dependency moves from 1.21.1 to 1.22.0.
+
 ## [1.6.0] - 2026-12-03
 
 ### What's New
